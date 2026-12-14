@@ -1,4 +1,5 @@
-# products.py
+from decimal import Decimal
+
 PRODUCTS = {
     "ethiopian-yirgacheffe": {
         "name": "Ethiopian Yirgacheffe Single-Origin",
@@ -22,3 +23,38 @@ PRODUCTS = {
         "certifications": ["Single Estate", "Competition Grade"]
     }
 }
+
+
+def get_product_info(product_id: str) -> dict:
+    """Look up product information by ID."""
+    if product_id not in PRODUCTS:
+        return {"error": f"Product '{product_id}' not found"}
+    return PRODUCTS[product_id]
+
+
+def calculate_bulk_price(product_id: str, quantity: int) -> dict:
+    """Calculate price with volume discounts."""
+    if product_id not in PRODUCTS:
+        return {"error": f"Product '{product_id}' not found"}
+
+    base_price = Decimal(str(PRODUCTS[product_id]["price"]))
+
+    # Apply volume discounts
+    if quantity >= 100:
+        discount = Decimal("0.15")
+    elif quantity >= 50:
+        discount = Decimal("0.10")
+    elif quantity >= 25:
+        discount = Decimal("0.05")
+    else:
+        discount = Decimal("0")
+
+    unit_price = base_price * (1 - discount)
+    total_price = unit_price * quantity
+
+    return {
+        "quantity": quantity,
+        "discount_percent": float(discount * 100),
+        "unit_price": float(unit_price),
+        "total_price": float(total_price)
+    }

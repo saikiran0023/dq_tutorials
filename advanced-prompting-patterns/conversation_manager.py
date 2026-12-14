@@ -1,12 +1,14 @@
 import os
 import tiktoken
+import dotenv
 import json
 from openai import OpenAI
 from datetime import datetime
 
-DEFAULT_API_KEY = os.environ.get("TOGETHER_API_KEY")
-DEFAULT_BASE_URL = "https://api.together.xyz/v1"
-DEFAULT_MODEL = "meta-llama/Meta-Llama-3-8B-Instruct-Lite"
+dotenv.load_dotenv()
+DEFAULT_API_KEY = os.environ.get("OPENAI_API_KEY")
+DEFAULT_BASE_URL = "https://api.openai.com/v1"
+DEFAULT_MODEL = "gpt-4o-mini"
 DEFAULT_TEMPERATURE = 0.7
 DEFAULT_MAX_TOKENS = 350
 DEFAULT_TOKEN_BUDGET = 4096
@@ -113,5 +115,3 @@ class ConversationManager:
     
     def reset_conversation_history(self):
         self.conversation_history = [{"role": "system", "content": self.self.get_system_message()}]
-
-        
